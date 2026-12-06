@@ -1,4 +1,4 @@
-const CACHE = 'ledger-phone-v5';
+const CACHE = 'ledger-phone-v6';
 const APP_FILES = ['./', './index.html', './app.js', './manifest.webmanifest', './icon.svg', './select-ui.js'];
 
 self.addEventListener('install', event => {
@@ -16,7 +16,7 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET' || new URL(event.request.url).origin !== self.location.origin) return;
   const url = new URL(event.request.url);
-  const isAppShell = url.pathname.endsWith('/') || /\/(index\.html|app\.js|manifest\.webmanifest|icon\.svg)$/.test(url.pathname);
+  const isAppShell = url.pathname.endsWith('/') || /\/(index\.html|app\.js|manifest\.webmanifest|icon\.svg|select-ui\.js)$/.test(url.pathname);
 
   if (isAppShell) {
     event.respondWith((async () => {
