@@ -31,3 +31,11 @@ Publish the contents of this folder from the repository root as a static site. N
 - Adds custom date ranges to the Home dashboard and Analytics filters.
 - Keeps the existing IndexedDB database (`ledger-phone-db`), object store (`journal`), record shape, local backup/restore and existing app origin unchanged.
 - This release does not add cloud sync or authentication.
+
+
+## v8 Analytics drill-down update
+- Click instrument, setup, session, or direction summaries to open detailed category performance.
+- Filter category results by all time, last 7/30 days, this week, this month, or a custom date range.
+- Group results by day, week, or month.
+- Breakeven calendar days now have a distinct neutral slate treatment; open-only days are visually distinguished from no-trade days.
+- Existing IndexedDB database name, object store, key, and trade/account data shape are unchanged.
