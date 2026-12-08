@@ -1,4 +1,4 @@
-const CACHE = 'ledger-phone-v6';
+const CACHE = 'ledger-phone-v7-analytics';
 const APP_FILES = ['./', './index.html', './app.js', './manifest.webmanifest', './icon.svg', './select-ui.js'];
 
 self.addEventListener('install', event => {

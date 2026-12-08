@@ -25,7 +25,7 @@ Upload the contents of this folder to the existing static hosting site. `index.h
 ## Deploy from GitHub
 Publish the contents of this folder from the repository root as a static site. No build command is required; `index.html` is the entry file. Keep `app.js`, `sw.js`, `manifest.webmanifest`, and `icon.svg` beside it.
 
-## v7.1 — Checked analytics refresh
+## v7 — Analytics and visual refresh
 - Adds a monthly trading calendar with winning, losing, breakeven and no-trade day indications.
 - Tap a trading day to inspect its trades, realised daily P&L, notes and attached screenshot count; tap a trade to edit its existing record.
 - Adds custom date ranges to the Home dashboard and Analytics filters.
