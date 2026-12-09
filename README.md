@@ -1,41 +1,25 @@
-# Ledger — Prop Trading Journal (Phone-only v3)
+# Ledger Prop Journal v10
 
-A phone-first installable PWA for recording prop-firm accounts and trades.
+Mobile-first, local-first trading journal. v10 is cumulative: it retains the v8 journal, account, calendar, trade editing, screenshot, export and individual analytics drill-down features, and adds the comparative analytics and Trading Review foundation planned for v9/v10.
 
-## Storage
-- Accounts, trades and screenshots are stored locally in this phone's IndexedDB database.
-- No cloud database, login, Firebase, Supabase, Google Drive or remote sync.
-- Screenshots are resized/compressed before storage and can be viewed later by opening the saved trade and tapping a thumbnail.
-- Trade and account deletion are available in the app. Deleting an account also deletes its associated trades after confirmation.
-- The app requests persistent browser storage where supported, but Android/browser storage is not an absolute guarantee against data loss.
+## What's new
+- Compare all setups, instruments, sessions and directions together for a selected period.
+- Comparison metrics: closed trades, win rate, wins/losses/breakevens, net P&L, profit factor and average R.
+- Period filters: all time, last 7 days, last 30 days, this week, this month, this year and custom date range.
+- Retain individual category drill-down with trade history and period grouping (daily, weekly, monthly, yearly).
+- New Trading Review section with period summary, monthly/yearly progression, best setup/instrument and editable review notes.
+- Review notes are saved locally in the existing journal database and included in JSON backups.
 
-## Offline use
-- Open the website once while online and allow the service worker to finish installing.
-- Install the PWA from Chrome's menu if desired.
-- The app shell is cached for offline reopening. IndexedDB records are local, so adding, editing, deleting and viewing saved screenshots do not require data or Wi-Fi after the app has been cached.
-- The first visit/install and future app updates require internet.
-
-## Backup and restore
-Use Settings → Export JSON backup and keep the file somewhere safe. Restore it with Settings → Restore JSON backup. Clearing site data, uninstalling the PWA, or losing/damaging the phone can erase records. Export backups regularly if you want a separate copy.
+## Important data-safety notes
+- IndexedDB database remains `ledger-phone-db`, version 1, object store `journal`, key `main`.
+- Existing `accounts` and `trades` data structures are retained. A new optional top-level `reviews` object stores review notes; older backups without it remain valid.
+- The service-worker cache name is bumped to `ledger-phone-v10-review-analytics` so the new app shell is fetched.
+- Do not change the deployed Worker origin or clear browser/site data. Export a JSON backup before upgrading.
 
 ## Deploy
-Upload the contents of this folder to the existing static hosting site. `index.html` must be at the published site root. No build command is required. To preserve existing on-device data, update the existing site's deployment without changing its domain/origin or clearing browser site data.
+Upload the contents of this ZIP (the files are at the archive root) to the same GitHub repository and deploy to the same Cloudflare Worker. Do not create a new Worker URL. After deployment, reopen the existing app and allow the service worker to update. If the old shell remains visible, close and reopen the app after a short wait; do not clear site storage.
 
-
-## Deploy from GitHub
-Publish the contents of this folder from the repository root as a static site. No build command is required; `index.html` is the entry file. Keep `app.js`, `sw.js`, `manifest.webmanifest`, and `icon.svg` beside it.
-
-## v7 — Analytics and visual refresh
-- Adds a monthly trading calendar with winning, losing, breakeven and no-trade day indications.
-- Tap a trading day to inspect its trades, realised daily P&L, notes and attached screenshot count; tap a trade to edit its existing record.
-- Adds custom date ranges to the Home dashboard and Analytics filters.
-- Keeps the existing IndexedDB database (`ledger-phone-db`), object store (`journal`), record shape, local backup/restore and existing app origin unchanged.
-- This release does not add cloud sync or authentication.
-
-
-## v8 Analytics drill-down update
-- Click instrument, setup, session, or direction summaries to open detailed category performance.
-- Filter category results by all time, last 7/30 days, this week, this month, or a custom date range.
-- Group results by day, week, or month.
-- Breakeven calendar days now have a distinct neutral slate treatment; open-only days are visually distinguished from no-trade days.
-- Existing IndexedDB database name, object store, key, and trade/account data shape are unchanged.
+## Verification
+- `app.js` passes Node JavaScript syntax validation.
+- ZIP integrity and expected root files should be checked before deployment.
+- This package has not been fully regression-tested in a live browser against the user's real IndexedDB data. Back up first and verify the existing journal, account list, trade edit/delete, screenshots and exports after deployment.
