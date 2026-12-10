@@ -23,3 +23,12 @@ Upload the contents of this ZIP (the files are at the archive root) to the same 
 - `app.js` passes Node JavaScript syntax validation.
 - ZIP integrity and expected root files should be checked before deployment.
 - This package has not been fully regression-tested in a live browser against the user's real IndexedDB data. Back up first and verify the existing journal, account list, trade edit/delete, screenshots and exports after deployment.
+
+
+## Data-only Google Drive backup update
+- Settings now includes **Save Backup to Drive**.
+- This creates a data-only JSON backup containing accounts, trades, and review notes; trade `images` are deliberately excluded.
+- On Android browsers supporting file sharing, the system share sheet opens so the user can select Google Drive and save the file. If file sharing is unavailable, the app downloads the backup for manual Drive upload.
+- Restore accepts the data-only backup and older full JSON backups. It validates accounts/trades and asks before replacing current local records. Screenshots are not restored from data-only backups.
+- The existing full JSON export remains available separately for a local full backup that includes screenshots.
+- No Google OAuth, Drive API, new backend, or account credentials are required.
