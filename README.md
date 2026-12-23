@@ -1,35 +1,51 @@
-# Ledger Prop Journal v10
+# Ledger Prop Journal v14
 
-Mobile-first, local-first trading journal. v10 is cumulative: it retains the v8 journal, account, calendar, trade editing, screenshot, export and individual analytics drill-down features, and adds the comparative analytics and Trading Review foundation planned for v9/v10.
+Mobile-first, local-first trading journal inspired by the information hierarchy and restrained dark visual language in the supplied Orca Investment screenshots. This is an independent design direction, not a clone.
 
-## What's new
-- Compare all setups, instruments, sessions and directions together for a selected period.
-- Comparison metrics: closed trades, win rate, wins/losses/breakevens, net P&L, profit factor and average R.
-- Period filters: all time, last 7 days, last 30 days, this week, this month, this year and custom date range.
-- Retain individual category drill-down with trade history and period grouping (daily, weekly, monthly, yearly).
-- New Trading Review section with period summary, monthly/yearly progression, best setup/instrument and editable review notes.
-- Review notes are saved locally in the existing journal database and included in JSON backups.
+## v14 changes
+- Refined professional UI system: Inter for headings/navigation/body, JetBrains Mono for numeric values, balances, dates and R-multiples.
+- More polished brand header with restrained typography and a quiet gold accent.
+- Working Day / Night appearance preference stored locally on the device.
+- Responsive touch feedback, controlled shadows, subtle pressed states and keyboard focus indicators.
+- System Health redesigned as a 2×2 grid with restrained circular progress indicators and clearer micro-labels.
+- Calendar summary now shows the selected month's total R when all closed trades have recorded risk; otherwise it transparently shows realised P&L. The day tiles show signed R only when all closed trades that day have recorded risk, otherwise realised P&L.
+- Long / Short analysis is composed into the calendar card.
+- Journal now has an account filter, time-period filter (including custom dates), a three-metric summary (Net P&L, Trades and Win Rate), and numbered pagination (50 records per page).
+- Equity-curve points can be tapped, clicked, hovered or keyboard-focused to show trade and cumulative results.
+- PDF Summary and PDF Complete now open the current browser's print preview instead of opening a new tab. On Android Chrome, choose **Save as PDF** in the print interface. The Complete report includes every matching closed trade; chart evidence can optionally be included.
+- Excel workbook and CSV report downloads use a browser-compatible attached download link.
+- All confirmation prompts use an in-app Ledger dialog instead of native Chrome/system confirmation boxes. Tapping the modal backdrop dismisses the dialog; tapping inside its content does not.
+- OCR and OCR dependencies have been removed completely.
+- Trade entry now has one optional TradingView screenshot upload, intended for a clear post-execution chart showing pair, entry, stop loss and take profit. Images are resized/compressed and stored locally.
+- Older trades using the previous `entryChart`, `exitChart` or `images` fields remain readable. When an old trade is edited, its first available legacy chart is carried into the new single-screenshot field; existing legacy images are retained.
+- Data-only backups exclude chart images. Full backups continue to include them.
 
-## Important data-safety notes
-- IndexedDB database remains `ledger-phone-db`, version 1, object store `journal`, key `main`.
-- Existing `accounts` and `trades` data structures are retained. A new optional top-level `reviews` object stores review notes; older backups without it remain valid.
-- The service-worker cache name is bumped to `ledger-phone-v10-monthly-backup-1` so the new app shell is fetched.
-- Do not change the deployed Worker origin or clear browser/site data. Export a JSON backup before upgrading.
+## Preserved
+- Existing IndexedDB name (`ledger-phone-db`), object store (`journal`) and database version (1).
+- Existing local-first storage and account/trade/review data model.
+- Manual data backup, full backup, restore and monthly reminder workflow.
+- Custom account types, existing analytics and trade breakdowns.
+- Existing footer: `© 2026 EL_FUEGO. All rights reserved.`
 
-## Deploy
-Upload the contents of this ZIP (the files are at the archive root) to the same GitHub repository and deploy to the same Cloudflare Worker. Do not create a new Worker URL. After deployment, reopen the existing app and allow the service worker to update. If the old shell remains visible, close and reopen the app after a short wait; do not clear site storage.
+## PDF export note
+Web browsers do not allow a website to silently create and save a PDF file to the device. The PDF buttons therefore open the device/browser print interface. Select **Save as PDF** to create the file. This avoids pop-up blockers and works in the same tab.
 
-## Verification
-- `app.js` passes Node JavaScript syntax validation.
-- ZIP integrity and expected root files should be checked before deployment.
-- This package has not been fully regression-tested in a live browser against the user's real IndexedDB data. Back up first and verify the existing journal, account list, trade edit/delete, screenshots and exports after deployment.
+## Data calculation notes
+- Win rate includes breakeven trades in its denominator.
+- R calculations use trades with a positive recorded initial-risk amount. Total R and average R only cover those trades.
+- Closed-trade drawdown is based on realised P&L only; it excludes floating P&L, deposits, withdrawals and intratrade equity.
+- Drawdown percentage is an indicative comparison against recorded account size, not true account-equity drawdown.
+- Calendar tiles and monthly totals display R only when every closed trade in that unit has a positive recorded initial-risk amount. If risk data is incomplete, realised P&L is shown instead.
 
+## Files
+- `index.html` — application markup and responsive styling.
+- `app.js` — local storage, trade management, analytics and report generation.
+- `select-ui.js` — searchable select enhancement.
+- `sw.js` — application-shell cache.
+- `manifest.webmanifest` — PWA manifest.
+- `manifest.json` — compatibility manifest retained from the previous package.
+- `icon.svg`, `ef-monogram.svg` — application artwork.
+- `style.css` — retained legacy style file; current application styling is in `index.html`.
 
-## Monthly backup and export update
-- Removed **Save Backup to Drive** because the app cannot reliably write directly into Google Drive. The data backup is downloaded and uploaded manually by the user.
-- Settings presents three clearly described exports: data backup (JSON, no screenshots), full backup (JSON including screenshots), and trades spreadsheet (CSV for analysis, not restoration).
-- The dashboard includes a monthly in-app backup reminder due on the last day of each month. If a month is missed, the reminder remains overdue until the user confirms that the upload has been verified in Google Drive.
-- The reminder completion period and timestamp are stored locally and included in data-only JSON backups, so they can travel with a restored journal.
-- The reminder is an in-app reminder shown when Ledger is opened; it does not claim to send background notifications.
-- Restore continues to accept older full JSON backups and data-only backups. Older backups without reminder metadata remain valid.
-- No Google OAuth, Drive API, new backend, or account credentials are required.
+## Install / deploy
+Upload the contents of this folder to a separate test deployment first. Export a full backup before replacing any existing deployment. This package has not been deployed to the production Cloudflare Worker.
