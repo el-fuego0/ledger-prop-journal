@@ -1,4 +1,4 @@
-# Ledger Prop Journal v20
+# Ledger Prop Journal V24 — Simplified Trade Entry
 
 Mobile-first, local-first trading journal inspired by the information hierarchy and restrained dark visual language in the supplied Orca Investment screenshots. This is an independent design direction, not a clone.
 
@@ -117,3 +117,69 @@ V18 is a focused UI/UX change based on V17. It does not change the IndexedDB sch
 - Updated the service-worker cache key to V20.
 
 V20 is a focused UI and review-flow correction based on V19. Existing account/trade calculations, IndexedDB schema, chart data, analytics, report generation and backup/restore logic were not intentionally changed. Test on a separate deployment and retain a verified full backup before replacing any existing deployment.
+
+
+## V21 — navigation, mindset journaling and weekday performance
+
+- Moved Trading Review and Performance Reports out of the primary navigation into a compact More dropdown beside Settings. The existing Review and Reports views and actions remain the same; only their entry point changed.
+- Added a one-question mental check-in after a newly saved trade. It asks how the trader felt when taking the trade, supports optional context, and can be skipped without affecting the saved trade. Editing an existing trade does not unexpectedly reopen the prompt.
+- Mood labels are stored on their trade records (`mentalState`, `mentalStateNote`, `mentalEvaluatedAt`), without changing IndexedDB database identity, store or version.
+- Added performance-by-mental-state in Analytics and a matching mental check-in summary in Trading Review. These use the active account/date filters and compare mood tags against realised net P&L, win rate and available R data. The UI explicitly describes these as associations in the recorded data, not proof that a mood caused a result.
+- Added a Monday–Sunday performance breakdown in Analytics showing trade count, win rate, net P&L and total realised R where R coverage is complete. It follows the existing Analytics account and period filters (All time, Last 30 days, This week, This month, Last 7 days, This year and Custom range). Partial R coverage is labelled rather than presented as a complete comparison.
+- Added a restrained matte/clay depth treatment to the primary navigation icon tiles, a cleaner More dropdown, and tuned the existing gold light-sweep to be more legible while remaining intermittent and respecting reduced-motion preferences.
+- Added mental state and optional context to report CSV and Settings CSV exports. Existing JSON backup/restore already carries trade fields, so no backup schema change is required.
+- IndexedDB remains `ledger-phone-db`, object store `journal`, version 1. No account, balance, P&L, fees/commission, risk, R-multiple, equity-curve or drawdown calculation was changed.
+
+V21 is a test build. Deploy separately, export a full backup first, and verify new trade save, skip/save mental check-in, Analytics filters, weekday rollups, Review summary, Reports/More dropdown and CSV exports before replacing any live deployment.
+
+
+## V21 — navigation, mindset journaling and weekday performance
+
+- Moved Trading Review and Performance Reports out of the primary navigation into a compact More dropdown beside Settings. The existing views and workflows remain intact; only their entry point changed.
+- Added a single optional mental check-in immediately after a new trade is saved. It asks how the trader felt when taking the trade, supports optional context and can be skipped. Existing trades can receive or update a check-in from the trade editor.
+- Mental states are stored directly on the related trade record. Check-ins attached to open trades are counted immediately as recorded/pending; P&L, win-rate and R comparisons use closed trades only and update when a trade is closed.
+- Added mental-state performance comparisons to Analytics and Trading Review, with net realised P&L, win rate and available R data. Partial R coverage is clearly labelled, and the UI describes associations rather than claiming that mood caused an outcome.
+- Added Monday–Sunday performance in Analytics: net realised P&L, trade count, win rate and realised R. The panel follows the selected account and date filters (All time, Last 30 days, Last 7 days, This week, This month, This year and Custom range). The best R weekday is only selected from weekdays with complete R coverage.
+- Added restrained matte/clay depth to navigation icon tiles and tuned the More dropdown and intermittent gold sweep. Reduced-motion preferences remain respected.
+- Added mental state and optional context to report CSV, Settings CSV and Excel trade exports. JSON backup/restore already carries trade fields; no schema migration was needed.
+- Kept the local database identity (`ledger-phone-db`, object store `journal`, version 1) and existing account, trade, review, fees/commission, equity, chart and export workflows.
+
+V21 is a test build. Deploy it separately, export a full backup first, and check that new trade saves, the optional mental check-in, menu routing, analytics filters, weekday aggregation, review summary and CSV/Excel exports work as expected before replacing any live deployment.
+
+
+## V22 — centred navigation, workspace menu and active gold feedback
+
+- Reordered the primary navigation to **Home · Accounts · + · Journal · Analytics**. On mobile the plus occupies the exact centre grid column. On desktop the navigation is a centred vertical rail with the plus placed between Accounts and Journal.
+- Replaced the More/dots/caret control with a clean two-dimensional four-panel workspace-menu icon. The dropdown now contains Trading Review, Performance Reports, Export options (data backup, full backup and trades CSV), and Settings. The separate top-right Settings button was consolidated into this menu.
+- Replaced the visually similar Accounts and Journal glyphs with distinct vector icons: account/contact card and bound notebook. Home and Analytics also use consistent vector line icons inside the existing matte icon tiles.
+- Added a restrained breathing pulse to the central plus (3.8-second cycle) and the selected navigation icon (4.6-second cycle). Static performance bars and numerical results do not animate, so the visualisation does not imply changing data.
+- Unified the recurring gold sheen at **11.5 seconds per cycle**. The visible sweep passes briefly, then rests. A click on a gold-accented control triggers an immediate one-off sweep through a JavaScript delegated click handler; it no longer waits for the next periodic pass.
+- Kept reduced-motion support: recurring pulses and sweeps are disabled when the device requests reduced motion.
+- Kept existing account/trade/analytics/review/report logic, IndexedDB identity (`ledger-phone-db`, store `journal`, version 1), export implementations and saved records unchanged. Updated the service-worker cache key to V22.
+
+V22 is a test build based on V21. Export a verified full backup first, deploy separately, and verify the centred plus, menu routing, export actions, Settings dialog, and animations on the target phone before replacing any live deployment.
+
+
+## V23 — balanced navigation and functional pre-save mindset check-in
+
+- Stacked primary navigation icons above their labels on mobile and desktop. The mobile navigation now uses five equal-width columns with the central plus precisely in column three; the bar is capped at a comfortable width on larger phones/tablets.
+- Refined the More menu into a more deliberate drop-down: soft downward reveal, restrained item stagger, subtle pointer notch, and a small icon rotation while open. Reduced-motion preferences disable these transitions.
+- Fixed the Add Trade → Trader Mindset control. It now opens the mental evaluation while the trade is still a draft; saving the check-in attaches it to the draft, and saving the trade persists it with the trade record. The automatic post-save prompt remains available when no pre-save check-in was entered.
+- Added a real Settings preference for the mental check-in prompt: **After save** (default, preserves previous behaviour) or **Manual only**. The pre-save Add check-in button works in either mode. The preference is stored locally in localStorage and does not alter IndexedDB or backup structure.
+- Existing mental check-ins on saved trades remain editable and continue to feed existing mental-state analytics and reviews. No database migration or schema/version change was made.
+- Existing account, trade, P&L, fees/commission, R, analytics, review, report, backup and restore logic was otherwise preserved. Updated the service-worker cache key to V23.
+
+V23 is a separate test build. Export a full backup and test navigation, dropdown interaction, pre-save mindset, post-save prompt and editing an existing trade on the target device before replacing any live deployment.
+
+
+## V24 — simplified trade-entry workflow
+
+- Reorganized Add Trade so the routine fields remain visible: account, date, direction, instrument, gross realised P&L, entry reason, session, plan adherence, calculated net result, chart screenshot, notes and trader mindset.
+- Moved optional execution prices (entry, stop loss, take profit, exit), quantity/lot size, initial risk, actual R, fees and commission into one expandable **More trade details** panel. The existing IDs and trade record fields are preserved, so calculations, analytics, exports and historical records continue to use these values when supplied.
+- Existing trades automatically open the optional details panel when any of those stored technical fields has a value, preventing existing information from being hidden during editing. The panel is closed by default for new trades.
+- Replaced the plain direction select presentation with clear, selectable Long/Buy and Short/Sell cards and simple directional SVG icons. The original `direction` select remains as the form's data source.
+- Simplified chart screenshot UI; the explanation is reduced to one short optional/device-storage line, attachment is a compact action, and saved images render as a small preview.
+- Screenshot storage compression is now consistently JPEG at a maximum 1600px longest edge and 78% quality. Compression errors are surfaced to the user rather than silently falling back to storing an uncompressed original.
+- No IndexedDB database/store/version change. Existing trade objects and field names remain intact. Updated service-worker cache key to V24.
+
+V24 is a separate test build. Test new trade creation, editing trades with historical technical details, net P&L after costs, chart attachment on Android, backup/restore and reports before replacing a live deployment.
