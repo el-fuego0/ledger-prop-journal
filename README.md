@@ -183,3 +183,8 @@ V23 is a separate test build. Export a full backup and test navigation, dropdown
 - No IndexedDB database/store/version change. Existing trade objects and field names remain intact. Updated service-worker cache key to V24.
 
 V24 is a separate test build. Test new trade creation, editing trades with historical technical details, net P&L after costs, chart attachment on Android, backup/restore and reports before replacing a live deployment.
+
+
+## V26 — Obsidian / Burnished Gold visual refinement
+
+V26 is based on the original V24 source structure. It retains the existing data model, IndexedDB store, trade calculations, account/journal workflows, export/restore logic and navigation destinations. Visual refinements include the supplied Ledger monogram icon, a richer obsidian-and-gold theme, responsive desktop sidebar/mobile navigation polish, improved horizontal performance bars, a glass-styled equity curve, clearer system-health rings, collapsible instrument/setup summaries, repeat-on-reentry scroll reveals, and a monthly backup reminder with a seven-day snooze.
