@@ -1,8 +1,9 @@
-const CACHE = 'ledger-phone-v26-5-final-polish';
+const CACHE = 'ledger-phone-v26-6-install-repair';
 const APP_FILES = [
   './',
   './index.html',
   './app.js',
+  './pwa-register.js',
   './select-ui.js',
   './manifest.webmanifest',
   './icon.svg',
@@ -14,17 +15,24 @@ const APP_FILES = [
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
-    const cache = await caches.open(CACHE);
-    // Cache each resource independently: one unavailable optional asset must
-    // not abort the entire service-worker installation.
-    await Promise.all(APP_FILES.map(async file => {
-      try {
-        const response = await fetch(new Request(new URL(file, self.registration.scope), { cache: 'reload' }));
-        if (response.ok) await cache.put(new URL(file, self.registration.scope).href, response);
-      } catch (error) {
-        // The online app remains usable; a failed resource can be fetched later.
-      }
-    }));
+    // Cache entries independently. A missing optional file or a cache write
+    // failure must not prevent the worker from installing.
+    let cache = null;
+    try { cache = await caches.open(CACHE); } catch (error) {
+      console.error('[Ledger PWA] Cache could not be opened:', error);
+    }
+    if (cache) {
+      await Promise.all(APP_FILES.map(async file => {
+        try {
+          const url = new URL(file, self.registration.scope);
+          const response = await fetch(url.href, { cache: 'reload', credentials: 'same-origin' });
+          if (response && response.ok) await cache.put(url.href, response.clone());
+          else console.warn('[Ledger PWA] Precache skipped:', url.href, response && response.status);
+        } catch (error) {
+          console.warn('[Ledger PWA] Precache failed:', file, error);
+        }
+      }));
+    }
     await self.skipWaiting();
   })());
 });

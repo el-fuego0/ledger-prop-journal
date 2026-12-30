@@ -359,4 +359,4 @@ const savedTheme=localStorage.getItem('ledger-theme')||'dark';applyTheme(savedTh
 document.querySelectorAll('dialog.modal').forEach(dialog=>dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const rect=dialog.getBoundingClientRect(),inside=event.clientX>=rect.left&&event.clientX<=rect.right&&event.clientY>=rect.top&&event.clientY<=rect.bottom;if(inside)return;if(dialog.id==='confirmDialog'){finishConfirm(false);return}dialog.close()}));
 // Dismiss keyboard focus from the theme dialog after a choice, without changing the active view.
 $('settings').onclick=()=>{renderBackupReminder();$('settingsDialog').showModal();applyTheme(localStorage.getItem('ledger-theme')||'dark')};$('openBackupSettings').onclick=()=>{renderBackupReminder();$('settingsDialog').showModal()};
-if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));loadLocalData();
+loadLocalData();
