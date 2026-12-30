@@ -1,16 +1,40 @@
-const CACHE = 'ledger-phone-v26-obsidian-gold';
-const APP_FILES = ['./', './index.html', './app.js', './manifest.webmanifest', './icon.svg', './ef-monogram.svg', './select-ui.js', './ledger-icon-192.png', './ledger-icon-512.png', './ledger-mark.png'];
+const CACHE = 'ledger-phone-v26-5-final-polish';
+const APP_FILES = [
+  './',
+  './index.html',
+  './app.js',
+  './select-ui.js',
+  './manifest.webmanifest',
+  './icon.svg',
+  './ef-monogram.svg',
+  './ledger-icon-192.png',
+  './ledger-icon-512.png',
+  './ledger-mark.png'
+];
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(APP_FILES)).then(() => self.skipWaiting()));
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    // Cache each resource independently: one unavailable optional asset must
+    // not abort the entire service-worker installation.
+    await Promise.all(APP_FILES.map(async file => {
+      try {
+        const response = await fetch(new Request(new URL(file, self.registration.scope), { cache: 'reload' }));
+        if (response.ok) await cache.put(new URL(file, self.registration.scope).href, response);
+      } catch (error) {
+        // The online app remains usable; a failed resource can be fetched later.
+      }
+    }));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys()
-      .then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key))))
-      .then(() => self.clients.claim())
-  );
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(key => key.startsWith('ledger-phone-') && key !== CACHE).map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
 });
 
 self.addEventListener('fetch', event => {
