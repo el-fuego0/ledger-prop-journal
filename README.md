@@ -188,3 +188,15 @@ V24 is a separate test build. Test new trade creation, editing trades with histo
 ## V26 — Obsidian / Burnished Gold visual refinement
 
 V26 is based on the original V24 source structure. It retains the existing data model, IndexedDB store, trade calculations, account/journal workflows, export/restore logic and navigation destinations. Visual refinements include the supplied Ledger monogram icon, a richer obsidian-and-gold theme, responsive desktop sidebar/mobile navigation polish, improved horizontal performance bars, a glass-styled equity curve, clearer system-health rings, collapsible instrument/setup summaries, repeat-on-reentry scroll reveals, and a monthly backup reminder with a seven-day snooze.
+
+
+## V26.7 visual and interaction polish
+
+- Searchable select sheets no longer focus the search field automatically; the mobile keyboard opens only after the user taps the search field.
+- Unified searchable dropdown, calendar picker, long/short performance, add-trade direction and mental check-in surfaces with the Ledger palette.
+- Removed the persistent selected-navigation tile; the active icon and label now carry the selected state.
+- Shortened the dashboard instrument/setup expand-collapse animation.
+- Added a restrained outcome-coloured pulse to winning, losing and breakeven calendar days, with reduced-motion support.
+- Strengthened light-theme overrides for previously dark-only surfaces and corrected analytics information explanations.
+- Updated the service-worker cache version so the revised app shell can be picked up on deployment.
+- No trade calculations, IndexedDB schema, stored record fields, backup/restore logic or navigation IDs were changed.
