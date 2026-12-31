@@ -592,264 +592,214 @@ input:focus,select:focus,textarea:focus{border-color:rgba(210,168,67,.78);box-sh
 .nav .nav-create-btn:active{filter:brightness(.97)}
 
 
-/* V26.7 — desktop navigation alignment and clean add control. */
-@media (min-width: 900px) {
-  .top { padding-left: 106px !important; }
-  .wrap {
-    width: calc(100% - 82px) !important;
-    max-width: 1380px !important;
-    margin-left: 82px !important;
-    margin-right: 0 !important;
-    padding-left: clamp(26px, 3vw, 48px) !important;
-    padding-right: clamp(26px, 3vw, 48px) !important;
-  }
-  .nav {
-    width: 82px !important;
-    max-width: 82px !important;
-    padding: 22px 8px !important;
-    gap: 12px !important;
-    align-items: center !important;
-    justify-content: center !important;
-  }
-  .nav button[data-view] {
-    width: 64px !important;
-    min-width: 64px !important;
-    height: 62px !important;
-    flex: 0 0 62px !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 5px !important;
-    padding: 6px 2px !important;
-    border-radius: 11px !important;
-    line-height: 1.15 !important;
-    font-size: 9px !important;
-    text-align: center !important;
-  }
-  .nav button[data-view] > i {
-    width: 25px !important;
-    height: 25px !important;
-    display: grid !important;
-    place-items: center !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    font-size: 18px !important;
-    line-height: 1 !important;
-  }
-  .nav button[data-view] .nav-svg {
-    width: 21px !important;
-    height: 21px !important;
-  }
-  .nav button.sel,
-  .nav button.sel::before {
-    background: transparent !important;
-    box-shadow: none !important;
-  }
-  .nav button.sel::before { content: none !important; }
-  .nav button.sel > i { color: #e9c66e !important; }
-  .nav button.sel { color: #f0d28a !important; }
-  .nav button:not(.sel) > i { color: #a99f8c !important; }
-  .nav .nav-create-btn {
-    width: 44px !important;
-    height: 44px !important;
-    min-width: 44px !important;
-    flex: 0 0 44px !important;
-    margin: 2px 0 !important;
-    padding: 0 !important;
-    display: grid !important;
-    place-items: center !important;
-    border-radius: 50% !important;
-  }
-  .nav .nav-create-btn > i {
-    width: 22px !important;
-    height: 22px !important;
-    display: grid !important;
-    place-items: center !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    color: #17130b !important;
-    font-size: 0 !important;
-    line-height: 1 !important;
-  }
-  .nav-plus-svg { display: block; width: 21px; height: 21px; }
-}
-@media (max-width: 899px) {
-  .nav-plus-svg { display: none; }
+
+/* V26.7 — unified interaction surfaces, theme-safe controls and responsive polish. */
+:root{
+  --field-bg:#0d1418;
+  --surface:var(--panel);
+  --surface-2:var(--panel2);
+  --border:var(--line);
+  --text:var(--txt);
+  --gold-soft:rgba(195,161,106,.12);
 }
 
-/* V26.8 — complete light-theme pass for components introduced by later visual layers.
-   Dark theme remains unchanged; every override is scoped to the explicit Day theme. */
-html[data-theme="light"] {
-  color-scheme: light;
-  --bg:#f3f2ee; --p:#ffffff; --panel:#ffffff; --panel2:#f7f6f2;
-  --line:#dedbd3; --txt:#273036; --muted:#68737a;
-  --gold:#96733d; --gold-bright:#a98143; --gold-soft:rgba(150,115,61,.10);
-  --green:#25845f; --red:#bd626a;
+/* Searchable select sheets: never force the mobile keyboard open on selection. */
+.select-ui-sheet{background:linear-gradient(155deg,var(--panel2),var(--panel));border-color:var(--line);color:var(--txt)}
+.sui-search{background:var(--field-bg);border-color:var(--line);color:var(--txt);margin-bottom:10px}
+.sui-search:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
+.sui-option{background:color-mix(in srgb,var(--panel2) 78%,transparent);color:var(--txt)}
+.sui-option:hover{background:color-mix(in srgb,var(--gold) 8%,var(--panel2));border-color:color-mix(in srgb,var(--gold) 28%,transparent)}
+.sui-option.selected{background:var(--gold-soft);border-color:color-mix(in srgb,var(--gold) 52%,transparent);color:var(--gold)}
+.sui-close{background:var(--panel2);border-color:var(--line);color:var(--txt)}
+
+/* Dashboard navigation: no persistent tile behind the selected icon. The active label and icon carry the state. */
+.nav button:not(.nav-create-btn){background:transparent!important;box-shadow:none!important;color:#89949b;position:relative;transition:color .16s ease,transform .16s ease}
+.nav button:not(.nav-create-btn) .nav-svg{display:block;width:19px;height:19px;color:currentColor;stroke:currentColor;transition:color .16s ease,transform .16s ease}
+.nav button:not(.nav-create-btn) i{color:currentColor}
+.nav button:not(.nav-create-btn).sel{color:#e0c18b!important;background:transparent!important}
+.nav button:not(.nav-create-btn).sel .nav-svg{color:#e0c18b;filter:drop-shadow(0 0 4px rgba(195,161,106,.18))}
+.nav button:not(.nav-create-btn):active{background:rgba(195,161,106,.10)!important;transform:scale(.96)}
+.nav button:not(.nav-create-btn):focus-visible{outline:2px solid rgba(195,161,106,.58);outline-offset:2px}
+.nav button:not(.nav-create-btn).sel::before,.nav button:not(.nav-create-btn).sel::after{display:none!important;content:none!important}
+
+/* Faster, quieter dashboard expand/collapse. Keep the existing content and state logic intact. */
+.summary-toggle{color:var(--txt);transition:color .16s ease}
+.summary-toggle:hover{color:var(--gold)}
+.summary-toggle-mark{width:auto;height:auto;min-width:20px;padding:0;border:0;border-radius:0;background:transparent;color:var(--muted);font-size:18px;line-height:1;transition:transform .16s ease,color .16s ease}
+.summary-toggle[aria-expanded="false"] .summary-toggle-mark{transform:rotate(-90deg);color:var(--gold)}
+.summary-toggle[aria-expanded="true"] .summary-toggle-mark{transform:rotate(0);color:var(--gold)}
+.summary-collapsible{transition:opacity .16s ease,transform .16s ease,max-height .19s cubic-bezier(.2,.8,.2,1)}
+
+/* Long/short performance: prevent narrow-card clipping and keep the metrics readable. */
+.calendar-long-short{min-width:0;border-color:var(--line);background:transparent}
+.calendar-long-short>.eyebrow{display:block;max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.45;letter-spacing:1.35px}
+.long-short-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:10px}
+.direction-card{min-width:0;background:linear-gradient(150deg,var(--panel2),var(--panel));border-color:var(--line);color:var(--txt);padding:13px}
+.direction-card h4{color:var(--txt);font-size:10px;letter-spacing:.85px;line-height:1.4;white-space:normal;overflow-wrap:anywhere}
+.direction-card .direction-net{font-size:clamp(16px,2vw,20px);overflow-wrap:anywhere}
+.direction-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 8px}
+.direction-stats>div{min-width:0}
+.direction-stats span{font-size:8px;letter-spacing:.45px;line-height:1.35;overflow-wrap:anywhere}
+.direction-stats b{font-size:10px;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
+.direction-card.long .direction-bar i{background:var(--green)}
+.direction-card.short .direction-bar i{background:var(--red)}
+
+/* Add-trade direction and mental check-in controls use the current Ledger palette, not legacy near-black tiles. */
+.direction-choice{background:linear-gradient(150deg,var(--panel2),var(--panel));border-color:var(--line);color:var(--txt)}
+.direction-choice span{color:var(--txt)}
+.direction-choice small{color:var(--muted)}
+.direction-choice.is-selected[data-direction="Long"]{background:linear-gradient(145deg,rgba(88,185,145,.17),rgba(88,185,145,.055));border-color:rgba(88,185,145,.58)}
+.direction-choice.is-selected[data-direction="Short"]{background:linear-gradient(145deg,rgba(216,121,128,.17),rgba(216,121,128,.055));border-color:rgba(216,121,128,.58)}
+.mental-state-choice{background:linear-gradient(150deg,var(--panel2),var(--panel));border-color:var(--line);color:var(--txt)}
+.mental-state-choice span{background:color-mix(in srgb,var(--panel2) 72%,var(--gold) 8%);color:var(--gold);box-shadow:none}
+.mental-state-choice[aria-pressed="true"]{background:var(--gold-soft);border-color:color-mix(in srgb,var(--gold) 62%,transparent);color:var(--txt)}
+.mental-state-choice[aria-pressed="true"] span{background:color-mix(in srgb,var(--gold) 18%,var(--panel2));color:var(--gold)}
+.trade-result-summary,.advanced-trade-details{background:linear-gradient(150deg,var(--panel2),var(--panel));border-color:var(--line);color:var(--txt)}
+
+/* Calendar outcome cue: a restrained, spaced glow pulse, not a flashing fill. */
+@keyframes ledger-calendar-win-pulse{0%,72%,100%{box-shadow:inset 0 0 0 1px rgba(88,185,145,.04),0 0 0 rgba(88,185,145,0)}78%{box-shadow:inset 0 0 0 1px rgba(88,185,145,.16),0 0 12px rgba(88,185,145,.20)}86%{box-shadow:inset 0 0 0 1px rgba(88,185,145,.07),0 0 3px rgba(88,185,145,.07)}}
+@keyframes ledger-calendar-loss-pulse{0%,72%,100%{box-shadow:inset 0 0 0 1px rgba(216,121,128,.04),0 0 0 rgba(216,121,128,0)}78%{box-shadow:inset 0 0 0 1px rgba(216,121,128,.18),0 0 12px rgba(216,121,128,.20)}86%{box-shadow:inset 0 0 0 1px rgba(216,121,128,.07),0 0 3px rgba(216,121,128,.07)}}
+@keyframes ledger-calendar-be-pulse{0%,72%,100%{box-shadow:inset 0 0 0 1px rgba(160,176,190,.04),0 0 0 rgba(160,176,190,0)}78%{box-shadow:inset 0 0 0 1px rgba(160,176,190,.18),0 0 10px rgba(160,176,190,.17)}86%{box-shadow:inset 0 0 0 1px rgba(160,176,190,.07),0 0 3px rgba(160,176,190,.06)}}
+.cal-day.win{animation:ledger-calendar-win-pulse 7.2s ease-in-out infinite}
+.cal-day.loss{animation:ledger-calendar-loss-pulse 7.2s ease-in-out infinite}
+.cal-day.be{animation:ledger-calendar-be-pulse 7.2s ease-in-out infinite}
+.cal-day.win,.cal-day.loss,.cal-day.be{animation-delay:var(--cal-pulse-delay,0s)}
+
+/* Keep modal, picker, calendar and report surfaces coherent across desktop and mobile. */
+.info-body{color:var(--txt);font-size:13px;line-height:1.68}
+.info-body p{max-width:68ch}
+.calendar-picker-modal{background:var(--panel);border-color:var(--line);color:var(--txt)}
+.calendar-picker-tabs{background:var(--panel2);border-color:var(--line)}
+.calendar-picker-tabs button{color:var(--muted)}
+.calendar-picker-tabs button.active{background:var(--gold-soft);color:var(--gold)}
+.calendar-picker-grid button{background:var(--panel2);border-color:var(--line);color:var(--txt)}
+.calendar-pick-trigger{background:var(--panel2);border-color:var(--line);color:var(--txt)}
+.quick-action-option{background:linear-gradient(150deg,var(--panel2),var(--panel));border-color:var(--line);color:var(--txt)}
+.quick-action-icon{background:var(--gold-soft);color:var(--gold)}
+.mental-prompt-options{background:var(--panel2);border-color:var(--line)}
+.chart-attach-button,.chart-preview{background:var(--panel2);border-color:var(--line);color:var(--txt)}
+#curve{background:linear-gradient(150deg,var(--panel2),var(--panel));border-color:var(--line)}
+.equity-chart-wrap{background:color-mix(in srgb,var(--panel) 82%,transparent);border-color:var(--line)}
+.monthly-backup-dialog{background:linear-gradient(150deg,var(--panel2),var(--panel));border-color:color-mix(in srgb,var(--gold) 35%,var(--line));color:var(--txt)}
+.monthly-backup-dialog h2{color:var(--txt)}
+.backup-dialog-checklist{background:color-mix(in srgb,var(--panel) 82%,transparent);border-color:var(--line)}
+.backup-dialog-checklist span{color:var(--txt)}
+
+/* Dark theme: remove the leftover brown/near-black legacy tiles and use the current neutral Ledger system surfaces. */
+.modal:not(.monthly-backup-dialog){background:linear-gradient(150deg,var(--panel2),var(--panel));border-color:var(--line)}
+.calendar-panel{background:linear-gradient(150deg,var(--panel2),var(--panel))!important;border-color:var(--line)!important}
+.calendar-long-short{background:transparent;border-color:var(--line)}
+.cal-day:not(.win):not(.loss):not(.be):not(.open-only){background:linear-gradient(145deg,var(--panel2),var(--panel))!important;border-color:var(--line)!important}
+.cal-day.be{background:linear-gradient(145deg,#29343e,#202a33)!important;border:1px solid #657482!important;box-shadow:inset 0 0 0 1px rgba(160,176,190,.10)!important}
+.cal-day.be .day-num,.cal-day.be .day-pnl,.cal-day.be .day-count{color:#e0e7ed!important}
+.system-health{background:linear-gradient(150deg,var(--panel2),var(--panel))!important;border-color:var(--line)!important}
+.health-metric{background:linear-gradient(150deg,var(--panel2),var(--panel))!important;border-color:var(--line)!important}
+.health-ring:before{background:var(--panel)}
+.journal-summary-card,.journal-pagination,.report-breakdown,.chart-evidence{background:linear-gradient(150deg,var(--panel2),var(--panel))!important;border-color:var(--line)!important;color:var(--txt)}
+.stat-button{background:linear-gradient(150deg,var(--panel2),var(--panel));border-color:var(--line)}
+.stat-button:hover,.stat-button:focus-visible{background:color-mix(in srgb,var(--panel2) 78%,var(--gold) 5%);border-color:color-mix(in srgb,var(--gold) 38%,var(--line))}
+.drawdown-stat{background:var(--panel2);border-color:var(--line);color:var(--txt)}
+.drawdown-stat b{color:var(--txt)}
+.more-menu{background:linear-gradient(150deg,var(--panel2),var(--panel))!important;border-color:var(--line)!important}
+.more-menu:not(.hidden)::before{background:var(--panel2);border-color:var(--line)}
+.more-export-options{background:color-mix(in srgb,var(--panel) 82%,transparent);border-color:var(--line)}
+.mental-prompt-options{background:var(--panel2);border-color:var(--line)}
+.chart-evidence-head{color:var(--txt)}
+.backup-status{background:var(--gold-soft);color:var(--gold)}
+.backup-status.due{background:rgba(195,161,106,.18);color:#e6c98e}
+.backup-status.overdue{background:rgba(216,121,128,.16);color:#e58a91}
+
+/* Day theme: remove residual night-only surfaces from every identified system/control section. */
+html[data-theme="light"]{
+  --field-bg:#fff;
+  --gold-soft:rgba(152,120,71,.11);
 }
-html[data-theme="light"] html,
-html[data-theme="light"] body {
-  background:radial-gradient(ellipse at 78% -12%,rgba(181,137,28,.07),transparent 34%),var(--bg)!important;
-  color:var(--txt)!important;
+html[data-theme="light"] .select-ui-sheet{background:linear-gradient(155deg,#fff,#f7f6f2);border-color:#dedbd4;color:#273036}
+html[data-theme="light"] .sui-search{background:#fff;border-color:#d9d5cc;color:#273036}
+html[data-theme="light"] .sui-option{background:#f7f6f2;color:#273036}
+html[data-theme="light"] .sui-option:hover{background:#f0ede6;border-color:#d7c7a7}
+html[data-theme="light"] .sui-option.selected{background:#f3eee4;border-color:#c7b28e;color:#806438}
+html[data-theme="light"] .sui-close{background:#f3f1eb;border-color:#dedbd4;color:#273036}
+html[data-theme="light"] .summary-toggle{color:#273036}
+html[data-theme="light"] .summary-toggle-mark{color:#8a6c3b}
+html[data-theme="light"] .direction-card{background:linear-gradient(150deg,#fff,#f7f6f2)!important;border-color:#dedbd4!important;color:#273036}
+html[data-theme="light"] .direction-card h4,html[data-theme="light"] .direction-card .direction-net,html[data-theme="light"] .direction-stats b{color:#273036}
+html[data-theme="light"] .direction-stats span{color:#68727a}
+html[data-theme="light"] .direction-card .direction-bar{background:#e5e3de}
+html[data-theme="light"] .direction-choice{background:linear-gradient(150deg,#fff,#f7f6f2);border-color:#dcd8cf;color:#273036}
+html[data-theme="light"] .direction-choice span{color:#273036}
+html[data-theme="light"] .direction-choice small{color:#68727a}
+html[data-theme="light"] .direction-choice.is-selected[data-direction="Long"]{background:linear-gradient(145deg,#e8f4ed,#f5faf6);border-color:#8dbba4}
+html[data-theme="light"] .direction-choice.is-selected[data-direction="Short"]{background:linear-gradient(145deg,#faeded,#fbf6f5);border-color:#d5a0a4}
+html[data-theme="light"] .mental-state-choice{background:linear-gradient(150deg,#fff,#f7f6f2);border-color:#dedbd4;color:#273036}
+html[data-theme="light"] .mental-state-choice span{background:#f0eee8;color:#806438}
+html[data-theme="light"] .mental-state-choice[aria-pressed="true"]{background:#f4efe5;border-color:#c5ad82;color:#273036}
+html[data-theme="light"] .trade-result-summary,html[data-theme="light"] .advanced-trade-details{background:linear-gradient(150deg,#fff,#f7f6f2)!important;border-color:#dedbd4!important;color:#273036}
+html[data-theme="light"] .trade-result-summary strong,html[data-theme="light"] .advanced-trade-details>summary b{color:#273036}
+html[data-theme="light"] .trade-result-summary>span,html[data-theme="light"] .trade-result-summary small{color:#68727a}
+html[data-theme="light"] .calendar-panel,html[data-theme="light"] .calendar-long-short{background:transparent!important;border-color:#dedbd4!important}
+html[data-theme="light"] .cal-day:not(.win):not(.loss):not(.be):not(.open-only){background:linear-gradient(145deg,#fff,#f7f6f2)!important;border-color:#dedbd4!important;color:#273036}
+html[data-theme="light"] .cal-day.win{background:linear-gradient(145deg,#e8f4ed,#f5faf6)!important;border-color:#8dbba4!important}
+html[data-theme="light"] .cal-day.loss{background:linear-gradient(145deg,#faeded,#fbf6f5)!important;border-color:#d5a0a4!important}
+html[data-theme="light"] .cal-day.be{background:linear-gradient(145deg,#eef1f2,#f8f9f8)!important;border-color:#b9c2c7!important}
+html[data-theme="light"] .cal-day .day-num,html[data-theme="light"] .cal-day .day-count{color:#68727a!important}
+html[data-theme="light"] .calendar-picker-modal{background:#fff;border-color:#dedbd4;color:#273036}
+html[data-theme="light"] .calendar-picker-tabs{background:#f2f0eb;border-color:#dedbd4}
+html[data-theme="light"] .calendar-picker-tabs button{color:#68727a}
+html[data-theme="light"] .calendar-picker-grid button,html[data-theme="light"] .calendar-pick-trigger{background:#f7f6f2;border-color:#dedbd4;color:#273036}
+html[data-theme="light"] .calendar-picker-grid button.selected,html[data-theme="light"] .calendar-picker-tabs button.active{background:#f1eadc;border-color:#c5ad82;color:#806438}
+html[data-theme="light"] .quick-action-option{background:linear-gradient(150deg,#fff,#f7f6f2);border-color:#dedbd4;color:#273036}
+html[data-theme="light"] .quick-action-icon{background:#f1eadc;color:#806438}
+html[data-theme="light"] .mental-prompt-options{background:#f2f0eb;border-color:#dedbd4}
+html[data-theme="light"] .mental-prompt-options button{color:#68727a}
+html[data-theme="light"] .mental-prompt-options button.active{background:#f1eadc;color:#806438;box-shadow:inset 0 0 0 1px #d8c8a8}
+html[data-theme="light"] .drawdown-stat{background:#f7f6f2;border-color:#dedbd4;color:#273036}
+html[data-theme="light"] .drawdown-stat b{color:#273036}
+html[data-theme="light"] .backup-status{background:#f1eadc;color:#806438}
+html[data-theme="light"] .backup-status.due{background:#f5edda;color:#806438}
+html[data-theme="light"] .backup-status.overdue{background:#fae9e9;color:#ad3d49}
+html[data-theme="light"] .chart-attach-button,html[data-theme="light"] .chart-preview{background:#f7f6f2;border-color:#dedbd4;color:#273036}
+html[data-theme="light"] #curve{background:linear-gradient(150deg,#fff,#f7f6f2)!important;border-color:#dedbd4!important}
+html[data-theme="light"] .equity-chart-wrap{background:#f7f6f2;border-color:#e3e0d9}
+html[data-theme="light"] .curve-tooltip{background:#fff;border-color:#dedbd4;color:#273036}
+html[data-theme="light"] .equity-context b,html[data-theme="light"] .equity-tip-grid b,html[data-theme="light"] .equity-tip-head strong{color:#273036}
+html[data-theme="light"] .equity-tip-grid span,html[data-theme="light"] .equity-tip-head span,html[data-theme="light"] .equity-footnote{color:#68727a}
+html[data-theme="light"] .monthly-backup-dialog{background:linear-gradient(150deg,#fff,#f7f6f2);border-color:#d8c8a8;color:#273036}
+html[data-theme="light"] .monthly-backup-dialog h2{color:#273036}
+html[data-theme="light"] .backup-dialog-checklist{background:#f7f6f2;border-color:#dedbd4}
+html[data-theme="light"] .backup-dialog-checklist span{color:#374147}
+html[data-theme="light"] .info-body{color:#374147}
+html[data-theme="light"] .nav button:not(.nav-create-btn).sel{color:#806438!important}
+html[data-theme="light"] .nav button:not(.nav-create-btn).sel .nav-svg{color:#806438;filter:none}
+html[data-theme="light"] .more-menu{background:rgba(255,255,255,.97)!important;border-color:#d8d3ca!important;box-shadow:0 18px 48px rgba(35,42,45,.16)!important;color:#273036}
+html[data-theme="light"] .more-menu button{color:#273036}
+html[data-theme="light"] .more-menu button:hover{background:rgba(152,120,71,.09)!important}
+html[data-theme="light"] .more-menu-label{color:#806438!important}
+html[data-theme="light"] .more-menu:not(.hidden)::before{background:#fff;border-color:#d8d3ca}
+html[data-theme="light"] .more-export-options{background:#f7f6f2;border-color:#dedbd4}
+html[data-theme="light"] .stat-button{background:linear-gradient(145deg,#fff,#f7f6f2)!important;border-color:#dedbd4!important;color:#273036}
+html[data-theme="light"] .stat-button>span,html[data-theme="light"] .stat-button>b{color:#273036}
+html[data-theme="light"] .stat-button:hover,html[data-theme="light"] .stat-button:focus-visible{background:#f5f1e9!important;border-color:#c9b58f!important}
+html[data-theme="light"] .report-breakdown,html[data-theme="light"] .report-export-row,html[data-theme="light"] .report-table-wrap{background:#fff!important;border-color:#dedbd4!important;color:#273036}
+html[data-theme="light"] .report-section-title,html[data-theme="light"] .report-breakdown h3{color:#273036}
+html[data-theme="light"] .backup-dialog-mark{background:#f1eadc;border-color:#d8c8a8;color:#806438;box-shadow:none}
+html[data-theme="light"] .brand-glyph{background:linear-gradient(145deg,#fffdf8,#eee9dd)!important;border-color:#c9b58f!important;color:#9b7a3b!important;text-shadow:none!important;box-shadow:0 3px 10px rgba(35,42,45,.08)!important}
+
+@media(max-width:650px){
+  .long-short-grid{grid-template-columns:minmax(0,1fr)}
+  .direction-card{padding:12px}
+  .direction-stats{gap:8px}
+  .calendar-long-short>.eyebrow{font-size:8px;letter-spacing:1.1px}
+  .nav button:not(.nav-create-btn) .nav-svg{width:18px;height:18px}
 }
-html[data-theme="light"] .top {
-  background:rgba(250,249,246,.96)!important; border-color:#dedbd3!important;
-  box-shadow:0 5px 20px rgba(35,42,45,.07)!important;
+@media(min-width:900px){
+  .long-short-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .direction-card{padding:15px}
 }
-html[data-theme="light"] .brand-word,
-html[data-theme="light"] .brand-title,
-html[data-theme="light"] .h1 { color:#273036!important; text-shadow:none!important; }
-html[data-theme="light"] .brand-subtitle {color:#737d83!important}
-html[data-theme="light"] .brand-divider {background:#d4d0c8!important}
-html[data-theme="light"] .brand-glyph img {background:#fff!important}
-html[data-theme="light"] .card,
-html[data-theme="light"] .panel,
-html[data-theme="light"] .journal-summary-card,
-html[data-theme="light"] .direction-card,
-html[data-theme="light"] .health-metric,
-html[data-theme="light"] .report-breakdown,
-html[data-theme="light"] .system-health {
-  background:linear-gradient(145deg,#fff,#f7f6f2)!important;
-  border-color:#dedbd3!important; color:#273036!important;
-  box-shadow:0 6px 20px rgba(35,42,45,.055)!important;
+@media(prefers-reduced-motion:reduce){
+  .cal-day.win,.cal-day.loss,.cal-day.be{animation:none!important}
+  .summary-collapsible,.summary-toggle-mark{transition:none!important}
 }
-html[data-theme="light"] .panel h3,
-html[data-theme="light"] .card strong,
-html[data-theme="light"] .journal-summary-card>strong,
-html[data-theme="light"] .direction-stats b,
-html[data-theme="light"] .health-ring b,
-html[data-theme="light"] .equity-context>b {color:#273036!important}
-html[data-theme="light"] .card span,
-html[data-theme="light"] .card small,
-html[data-theme="light"] .muted,
-html[data-theme="light"] .journal-summary-card>span,
-html[data-theme="light"] .direction-stats span,
-html[data-theme="light"] .health-caption,
-html[data-theme="light"] .equity-context>span {color:#68737a!important}
-html[data-theme="light"] .btn.alt,
-html[data-theme="light"] .month-nav .btn.alt,
-html[data-theme="light"] .page-btn {
-  background:#f1f0eb!important; color:#354047!important;
-  border-color:#d8d4cb!important; box-shadow:none!important;
-}
-html[data-theme="light"] input,
-html[data-theme="light"] select,
-html[data-theme="light"] textarea {
-  background:#fff!important; color:#273036!important; border-color:#d8d4cb!important;
-}
-html[data-theme="light"] input::placeholder,
-html[data-theme="light"] textarea::placeholder {color:#92999d!important}
-html[data-theme="light"] .item,
-html[data-theme="light"] .trade-row,
-html[data-theme="light"] .trade-item,
-html[data-theme="light"] .journal-trade {
-  background:#fff!important; border-color:#e0ddd6!important; color:#273036!important;
-}
-html[data-theme="light"] .item strong,
-html[data-theme="light"] .item .right {color:#273036!important}
-html[data-theme="light"] .item small {color:#68737a!important}
-html[data-theme="light"] .nav {
-  background:rgba(250,249,246,.97)!important; border-color:#dedbd3!important;
-  box-shadow:8px 0 28px rgba(35,42,45,.10)!important;
-}
-html[data-theme="light"] .nav button {color:#758087!important}
-html[data-theme="light"] .nav button.sel,
-html[data-theme="light"] .nav button.sel>i {color:#896b35!important}
-html[data-theme="light"] .nav button.sel::before {background:rgba(150,115,61,.09)!important;box-shadow:none!important}
-html[data-theme="light"] .nav button:not(.sel):hover {color:#896b35!important}
-html[data-theme="light"] .nav .nav-create-btn {
-  background:linear-gradient(145deg,#d7b56b,#b58a3e)!important;
-  color:#211a0e!important; border-color:#c4a15e!important; box-shadow:0 4px 12px rgba(120,90,40,.16)!important;
-}
-html[data-theme="light"] .nav .nav-create-btn>i {color:#211a0e!important}
-html[data-theme="light"] .stat-button {background:#fff!important;border-color:#e0ddd6!important;color:#273036!important}
-html[data-theme="light"] .stat-button>span,
-html[data-theme="light"] .stat-button>b {color:#354047!important}
-html[data-theme="light"] .stat-button .bar {background:#e8e7e2!important}
-html[data-theme="light"] #curve {background:linear-gradient(145deg,#fff,#f5f4f0)!important;border-color:#dedbd3!important}
-html[data-theme="light"] .equity-chart-wrap {background:linear-gradient(180deg,#f7f8f8,#fff)!important;border-color:#e0e3e4!important}
-html[data-theme="light"] .equity-axis {fill:#69747b!important}
-html[data-theme="light"] .equity-ranges {background:#f0efeb!important;border-color:#dedbd3!important}
-html[data-theme="light"] .equity-ranges button {color:#69747b!important}
-html[data-theme="light"] .equity-ranges button.active {background:#e9e1d2!important;color:#6f5428!important;box-shadow:none!important}
-html[data-theme="light"] .curve-tooltip {background:#fff!important;border-color:#dedbd3!important;color:#465159!important}
-html[data-theme="light"] .equity-tip-head strong,
-html[data-theme="light"] .equity-tip-grid b {color:#273036!important}
-html[data-theme="light"] .equity-tip-head span,
-html[data-theme="light"] .curve-tooltip small,
-html[data-theme="light"] .equity-tip-grid span,
-html[data-theme="light"] .equity-footnote {color:#68737a!important}
-html[data-theme="light"] .health-ring {background:conic-gradient(var(--ring-color,#96733d) calc(var(--ring-value,0)*1%),#e4e6e5 0)!important;box-shadow:none!important}
-html[data-theme="light"] .health-ring:before {background:#fff!important;border-color:#e9e8e3!important}
-html[data-theme="light"] .health-ring b {color:#273036!important}
-html[data-theme="light"] .summary-toggle {color:#303a40!important}
-html[data-theme="light"] .summary-toggle:hover {color:#896b35!important}
-html[data-theme="light"] .summary-toggle-mark {background:#f5f2eb!important;border-color:#ded5c3!important;color:#896b35!important}
-html[data-theme="light"] .monthly-backup-dialog,
-html[data-theme="light"] .modal:not(.monthly-backup-dialog) {
-  background:linear-gradient(145deg,#fff,#f7f6f2)!important;
-  color:#273036!important; border-color:#d8d3c8!important;
-  box-shadow:0 22px 65px rgba(30,35,39,.20)!important;
-}
-html[data-theme="light"] .monthly-backup-dialog h2 {color:#273036!important}
-html[data-theme="light"] .monthly-backup-dialog::backdrop,
-html[data-theme="light"] .modal::backdrop {background:rgba(30,35,39,.38)!important}
-html[data-theme="light"] .backup-dialog-checklist {background:#f5f3ee!important;border-color:#e1ddd4!important}
-html[data-theme="light"] .backup-dialog-checklist span {color:#4c575d!important}
-html[data-theme="light"] .backup-dialog-checklist b {background:#eee7d9!important;color:#806438!important}
-html[data-theme="light"] .calendar-panel,
-html[data-theme="light"] .calendar-long-short,
-html[data-theme="light"] .calendar-picker-modal,
-html[data-theme="light"] .calendar-picker-grid button,
-html[data-theme="light"] .calendar-picker-tabs {
-  background:#fff!important;border-color:#dedbd3!important;color:#273036!important;
-}
-html[data-theme="light"] .cal-day:not(.win):not(.loss):not(.be):not(.open-only) {background:#fff!important;border-color:#e0ddd6!important;color:#273036!important}
-html[data-theme="light"] .cal-day.be {background:#edf0f1!important;border-color:#bac2c7!important;color:#354047!important;box-shadow:none!important}
-html[data-theme="light"] .cal-day.be .day-num,
-html[data-theme="light"] .cal-day.be .day-pnl,
-html[data-theme="light"] .cal-day.be .day-count {color:#354047!important}
-html[data-theme="light"] .cal-day.today {outline-color:#96733d!important}
-html[data-theme="light"] .calendar-pick-trigger {background:#fff!important;border-color:#dedbd3!important;color:#273036!important}
-html[data-theme="light"] .calendar-picker-grid button.selected,
-html[data-theme="light"] .calendar-picker-tabs button.active {background:#eee7d9!important;border-color:#cbb98f!important;color:#60491f!important}
-html[data-theme="light"] .journal-pagination,
-html[data-theme="light"] .report-breakdown,
-html[data-theme="light"] .chart-evidence,
-html[data-theme="light"] .trade-result-summary,
-html[data-theme="light"] .advanced-trade-details {background:#fff!important;border-color:#dedbd3!important;color:#273036!important}
-html[data-theme="light"] .direction-card h4 {color:#806438!important}
-html[data-theme="light"] .direction-bar {background:#e7e8e5!important}
-html[data-theme="light"] .quick-action-option {background:#fff!important;border-color:#dedbd3!important;color:#303a40!important}
-html[data-theme="light"] .quick-action-option:hover,
-html[data-theme="light"] .quick-action-option:focus-visible {background:#f5f2eb!important;border-color:#cbb98f!important}
-html[data-theme="light"] .quick-action-icon {background:#f1eadc!important;color:#806438!important}
-html[data-theme="light"] .mental-prompt-options {background:#f1f0eb!important;border-color:#dedbd3!important}
-html[data-theme="light"] .mental-prompt-options button {color:#68737a!important}
-html[data-theme="light"] .mental-prompt-options button.active {background:#fff!important;color:#60491f!important;box-shadow:0 1px 5px rgba(0,0,0,.08)!important}
-html[data-theme="light"] .chart-attach-button {background:#f5f2eb!important;border-color:#ded5c3!important;color:#354047!important}
-html[data-theme="light"] .chart-evidence-head {color:#273036!important}
-html[data-theme="light"] .chart-preview {background:#f7f8f8!important;border-color:#dfe3e4!important}
-html[data-theme="light"] .more-menu {background:rgba(255,255,255,.98)!important;border-color:#d8d3c8!important;box-shadow:0 18px 45px rgba(35,42,45,.17)!important}
-html[data-theme="light"] .more-menu:not(.hidden)::before {background:#fff!important;border-color:#d8d3c8!important}
-html[data-theme="light"] .more-menu button {color:#354047!important}
-html[data-theme="light"] .more-menu button:hover {background:#f4f0e7!important}
-html[data-theme="light"] .more-menu-label {color:#806438!important}
-html[data-theme="light"] .more-export-options {background:#f7f5f0!important;border-color:#ded5c3!important}
-html[data-theme="light"] .backup-status {background:#eee7d9!important;color:#725827!important}
-html[data-theme="light"] .backup-status.due {background:#f5ebd2!important;color:#76551b!important}
-html[data-theme="light"] .backup-status.overdue {background:#f8e9e9!important;color:#ad3d49!important}
-html[data-theme="light"] .theme-switch {background:#f0eee8!important;border-color:#d8d3ca!important}
-html[data-theme="light"] .theme-switch button {color:#667078!important}
-html[data-theme="light"] .theme-switch button.active {background:#fff!important;color:#252a2e!important;box-shadow:0 1px 5px rgba(0,0,0,.09)!important}
 
 </style></head><body><header class="top"><div class="brand" id="brandHome" role="button" tabindex="0" aria-label="Return to Ledger dashboard"><span class="brand-glyph" aria-hidden="true">L</span><span class="brand-word">LEDGER</span><span class="brand-divider"></span><span class="brand-subtitle">TRADING JOURNAL</span></div><div class="top-actions"><div class="more-menu-wrap"><button class="btn alt more-menu-trigger" id="moreMenuBtn" type="button" aria-label="Open workspace menu" aria-haspopup="menu" aria-controls="moreMenu" aria-expanded="false"><svg class="more-menu-trigger-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.2" height="7.2" rx="2" fill="currentColor"/><rect x="13.8" y="3" width="7.2" height="7.2" rx="2" fill="currentColor" opacity=".56"/><rect x="3" y="13.8" width="7.2" height="7.2" rx="2" fill="currentColor" opacity=".56"/><rect x="13.8" y="13.8" width="7.2" height="7.2" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span class="more-menu-word">Menu</span></button><div class="more-menu hidden" id="moreMenu" role="menu" aria-label="Workspace menu"><div class="more-menu-label">WORKSPACE</div><button type="button" role="menuitem" data-more-view="review"><span class="more-menu-icon" aria-hidden="true">▣</span><span><strong>Trading Review</strong><small>Review your performance and notes</small></span><b aria-hidden="true">›</b></button><button type="button" role="menuitem" data-more-view="reports"><span class="more-menu-icon" aria-hidden="true">▥</span><span><strong>Performance Reports</strong><small>Detailed reports and PDF exports</small></span><b aria-hidden="true">›</b></button><div class="more-menu-label">EXPORT &amp; BACKUP</div><button type="button" id="menuExportToggle" class="menu-export-toggle" role="menuitem" aria-expanded="false" aria-controls="menuExportOptions"><span class="more-menu-icon" aria-hidden="true">⇧</span><span><strong>Export options</strong><small>Data backup, full backup and CSV</small></span><b class="menu-export-mark" aria-hidden="true">＋</b></button><div id="menuExportOptions" class="more-export-options hidden" role="group" aria-label="Export options"><button type="button" data-menu-export-target="exportDataBackup"><span>Data backup</span><small>Accounts, trades and reviews</small></button><button type="button" data-menu-export-target="exportJson"><span>Full backup</span><small>Includes chart screenshots</small></button><button type="button" data-menu-export-target="exportCsv"><span>Trades CSV</span><small>Spreadsheet-ready trade data</small></button></div><div class="more-menu-label">PREFERENCES</div><button type="button" id="settings" role="menuitem"><span class="more-menu-icon" aria-hidden="true">⚙</span><span><strong>Settings</strong><small>Appearance, restore and preferences</small></span><b aria-hidden="true">›</b></button></div></div></div></header><main class="wrap">
 <section id="home" class="view on"><div class="head"><div><div class="eyebrow">YOUR PERFORMANCE</div><div class="h1">Dashboard</div><div class="muted" id="today"></div></div><button class="btn" id="quick">＋ Add trade</button></div><div class="filters"><select id="homeAcc"><option value="all">All accounts</option></select><select id="homePeriod"><option value="all">All time</option><option value="30">Last 30 days</option><option value="7">Last 7 days</option><option value="week">This week</option><option value="month">This month</option><option value="year">This year</option><option value="custom">Custom range</option></select><div id="homeCustom" class="date-range hidden"><input id="homeFrom" type="date" aria-label="Dashboard start date"><input id="homeTo" type="date" aria-label="Dashboard end date"></div></div><div class="grid"><div class="card"><span>Net realised P&amp;L</span><strong id="dashboardPnl">$0.00</strong><small class="muted">Actual MT5 result</small></div><div class="card"><span>Win rate</span><strong id="win">—</strong><small class="muted" id="closed">0 closed trades</small></div><div class="card"><span>Profit factor</span><strong id="pf">—</strong><small class="muted">Gross profit / loss</small></div><div class="card"><span>Average R</span><strong id="avgR">—</strong><small class="muted">Where risk is entered</small></div></div><div class="panel system-health"><div class="calendar-head"><div><div class="eyebrow">SYSTEM HEALTH</div><h3>Trading discipline and consistency</h3><div class="muted">A factual snapshot of the selected account and period.</div></div></div><div class="system-health-grid" id="systemHealthGrid"><div class="muted">Add trades to see your trading-health indicators.</div></div></div><div class="panel"><h3>Equity curve <span class="muted">· cumulative P&amp;L</span></h3><div id="curve" class="muted">Add closed trades to see your curve.</div></div><div class="two"><div class="panel summary-panel"><h3><button type="button" class="summary-toggle" data-collapse-target="byInstrument" aria-expanded="true"><span>By instrument</span><span class="summary-toggle-mark" aria-hidden="true">⌄</span></button></h3><div id="byInstrument" class="summary-collapsible">No trade data yet.</div></div><div class="panel summary-panel"><h3><button type="button" class="summary-toggle" data-collapse-target="bySetup" aria-expanded="true"><span>By setup</span><span class="summary-toggle-mark" aria-hidden="true">⌄</span></button></h3><div id="bySetup" class="summary-collapsible">No trade data yet.</div></div></div><div class="panel"><h3>Recent trades</h3><div id="recent" class="muted">No trades yet.</div></div><section class="panel" id="monthlyBackupPanel" aria-live="polite"><div class="calendar-head"><div><div class="eyebrow">DATA PROTECTION</div><h3 style="margin:5px 0">Monthly backup</h3><div class="muted" id="backupReminderText">Your journal backup schedule.</div></div><span id="backupReminderStatus" class="backup-status">UPCOMING</span></div><div class="actions" style="justify-content:flex-start"><button type="button" class="btn alt" id="backupDone">Mark backup completed</button><button type="button" class="btn alt" id="openBackupSettings">Backup settings</button></div><div class="muted" id="backupLastCompleted" style="margin-top:8px"></div></section></section>
@@ -927,7 +877,7 @@ html[data-theme="light"] .theme-switch button.active {background:#fff!important;
   <div id="reviewHistoryList" class="review-history-list"><p class="muted">No saved reviews yet.</p></div>
   <div class="actions review-history-footer"><button type="button" class="btn alt close">Close</button></div>
 </dialog>
-<dialog id="monthlyBackupDialog" class="modal monthly-backup-dialog" aria-labelledby="monthlyBackupTitle"><div class="backup-dialog-mark" aria-hidden="true">↗</div><div class="eyebrow">MONTHLY DATA PROTECTION</div><h2 id="monthlyBackupTitle">Keep your trading records safe</h2><p class="muted" id="monthlyBackupMessage">Your monthly journal backup is due. Export your records and verify the file is safely stored.</p><div class="backup-dialog-checklist"><span><b>1</b> Export your latest journal backup</span><span><b>2</b> Upload it to your Google Drive folder</span><span><b>3</b> Confirm the file opens correctly</span></div><div class="actions backup-dialog-actions"><button type="button" class="btn alt" id="backupPopupLater">Remind me later</button><button type="button" class="btn alt" id="backupPopupExport">Export backup</button><button type="button" class="btn" id="backupPopupConfirm">I've backed it up</button></div></dialog><nav class="nav" aria-label="Primary navigation"><button id="navHome" class="sel" data-view="home"><i aria-hidden="true"><svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 10.5 8.5-7 8.5 7"/><path d="M5.5 9.5v10.8h13V9.5"/><path d="M9.5 20.3v-6.7h5v6.7"/></svg></i>Home</button><button id="navAccounts" data-view="accounts"><i aria-hidden="true"><svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="4.2" width="17.6" height="15.6" rx="3"/><circle cx="9" cy="10" r="2.2"/><path d="M5.8 16c.7-1.6 1.8-2.4 3.2-2.4s2.5.8 3.2 2.4M14.7 9h3.1M14.7 12h3.1M14.7 15h2.1"/></svg></i>Accounts</button><button type="button" id="navCreate" class="nav-create-btn" aria-label="Add trade or account" title="Add trade or account"><i aria-hidden="true"><svg class="nav-plus-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i></button><button id="navJournal" data-view="journal"><i aria-hidden="true"><svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.8h11.5a2 2 0 0 1 2 2v14.4H7.2a2 2 0 0 1-2-2V5.8a2 2 0 0 1 2-2Z"/><path d="M5.2 6.2H4.5a1.7 1.7 0 0 0-1.7 1.7v10.1a2.2 2.2 0 0 0 2.2 2.2M9 8h6.7M9 11.7h6.7M9 15.4h4.5"/></svg></i>Journal</button><button id="navAnalytics" data-view="analytics"><i aria-hidden="true"><svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V12M10 19.5V5M16 19.5V9M22 19.5H2"/></svg></i>Analytics</button></nav><div id="toast" class="toast"></div>
+<dialog id="monthlyBackupDialog" class="modal monthly-backup-dialog" aria-labelledby="monthlyBackupTitle"><div class="backup-dialog-mark" aria-hidden="true">↗</div><div class="eyebrow">MONTHLY DATA PROTECTION</div><h2 id="monthlyBackupTitle">Keep your trading records safe</h2><p class="muted" id="monthlyBackupMessage">Your monthly journal backup is due. Export your records and verify the file is safely stored.</p><div class="backup-dialog-checklist"><span><b>1</b> Export your latest journal backup</span><span><b>2</b> Upload it to your Google Drive folder</span><span><b>3</b> Confirm the file opens correctly</span></div><div class="actions backup-dialog-actions"><button type="button" class="btn alt" id="backupPopupLater">Remind me later</button><button type="button" class="btn alt" id="backupPopupExport">Export backup</button><button type="button" class="btn" id="backupPopupConfirm">I've backed it up</button></div></dialog><nav class="nav" aria-label="Primary navigation"><button id="navHome" class="sel" data-view="home"><i aria-hidden="true"><svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 10.5 8.5-7 8.5 7"/><path d="M5.5 9.5v10.8h13V9.5"/><path d="M9.5 20.3v-6.7h5v6.7"/></svg></i>Home</button><button id="navAccounts" data-view="accounts"><i aria-hidden="true"><svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="4.2" width="17.6" height="15.6" rx="3"/><circle cx="9" cy="10" r="2.2"/><path d="M5.8 16c.7-1.6 1.8-2.4 3.2-2.4s2.5.8 3.2 2.4M14.7 9h3.1M14.7 12h3.1M14.7 15h2.1"/></svg></i>Accounts</button><button type="button" id="navCreate" class="nav-create-btn" aria-label="Add trade or account" title="Add trade or account"><i aria-hidden="true">＋</i></button><button id="navJournal" data-view="journal"><i aria-hidden="true"><svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.8h11.5a2 2 0 0 1 2 2v14.4H7.2a2 2 0 0 1-2-2V5.8a2 2 0 0 1 2-2Z"/><path d="M5.2 6.2H4.5a1.7 1.7 0 0 0-1.7 1.7v10.1a2.2 2.2 0 0 0 2.2 2.2M9 8h6.7M9 11.7h6.7M9 15.4h4.5"/></svg></i>Journal</button><button id="navAnalytics" data-view="analytics"><i aria-hidden="true"><svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V12M10 19.5V5M16 19.5V9M22 19.5H2"/></svg></i>Analytics</button></nav><div id="toast" class="toast"></div>
 <dialog id="accDialog" class="modal"><form id="accForm"><div class="modalhead"><h2 id="accTitle">New account</h2><button type="button" class="btn alt close">✕</button></div><input type="hidden" id="accId"><label>Prop firm<input id="firm" required placeholder="e.g. EquityEdge"></label><label>Account label <span class="optional">optional · your own label</span><input id="label" placeholder="e.g. Instant 5K - account 2"></label><div class="row"><label>Account size<select id="size"><option value="5000">$5,000</option><option value="10000">$10,000</option><option value="25000">$25,000</option><option value="50000">$50,000</option><option value="100000">$100,000</option><option value="custom">Custom</option></select></label><label id="customSizeWrap" class="hidden">Custom USD amount<input id="customSize" type="number" min="1"></label></div><label>Current account equity (USD) <span class="optional">editable · corrections stay separate from trading P&amp;L</span><input id="accountEquity" type="number" min="0" step="any" placeholder="Auto-calculated"></label><label>Equity adjustment note <span class="optional">optional</span><input id="accountEquityReason" maxlength="120" placeholder="e.g. Corrected dashboard balance"></label><div id="accountEquityHistory" class="equity-adjustment-history"></div><label>Account type<select id="type"><option>Instant Funding</option><option>1-Step</option><option>2-Step</option><option>Custom</option></select></label><label id="customTypeWrap" class="hidden">Custom account type<input id="customType" maxlength="60" placeholder="e.g. 3-Step Evaluation"><span class="custom-type-hint">Enter the account structure used by this prop firm.</span></label><label>Status<select id="status"><option>Active</option><option>Passed</option><option>Funded</option><option>Breached</option><option>Paused</option><option>Archived</option></select></label><div class="actions"><button type="button" class="btn alt close">Cancel</button><button class="btn">Save account</button></div></form></dialog>
 <dialog id="tradeDialog" class="modal trade-entry-modal"><form id="tradeForm">
   <div class="modalhead"><div><div class="eyebrow">TRADE JOURNAL</div><h2 id="tradeTitle">Add trade</h2></div><button type="button" class="btn alt close" aria-label="Close trade form">✕</button></div>

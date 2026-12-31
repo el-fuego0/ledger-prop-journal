@@ -1,4 +1,4 @@
-const CACHE = 'ledger-phone-v26-8-theme-consistency';
+const CACHE = 'ledger-phone-v26-7-visual-polish';
 const APP_FILES = [
   './',
   './index.html',
